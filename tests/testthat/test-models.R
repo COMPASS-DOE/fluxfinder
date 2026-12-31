@@ -80,3 +80,13 @@ test_that("ffi_hm1981 works", {
   expect_identical(ffi_hm1981(cars$speed, cars$dist), NA_real_)
   expect_true(!is.na(ffi_hm1981(Puromycin$conc, Puromycin$rate)))
 })
+
+test_that("ffi_hm1981 scales linearly with effective chamber height", {
+  time <- c(0, 60, 120)
+  conc <- c(400, 402, 403)
+  initial_slope <- 4 * log(2) / 60
+
+  expect_equal(ffi_hm1981(time, conc), initial_slope)
+  expect_equal(ffi_hm1981(time, conc, h = 0.5), 0.5 * initial_slope)
+  expect_equal(ffi_hm1981(time, conc, h = 2), 2 * initial_slope)
+})
